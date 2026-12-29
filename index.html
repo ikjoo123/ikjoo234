@@ -303,11 +303,10 @@ $("downloadSelected").onclick=()=>bulk(false);$("downloadLow").onclick=()=>bulk(
       const meta=document.createElement("div"); meta.className="trash-item-meta";
       const badge=document.createElement("span"); badge.className="trash-badge"+dayBadgeClass(it.daysLeft);
       badge.textContent=Number(it.daysLeft)<=0?"오늘 삭제":"D-"+it.daysLeft;
-      badge.title=dateText(it.expiresAt)+" 자동 삭제";
-      const dt=document.createElement("span"); dt.textContent=daysText(it.daysLeft);
+      badge.title=daysText(it.daysLeft)+" · "+dateText(it.expiresAt)+" 자동 삭제";
       const folder=folderOf(it.originalKey);
-      const loc=document.createElement("span"); loc.className="trash-folder"; loc.textContent="· "+(folder?"📁 "+folder:"🏠 전체 폴더"); loc.title=it.originalKey||"";
-      meta.append(badge,dt,loc);
+      const loc=document.createElement("span"); loc.className="trash-folder"; loc.textContent=folder?"📁 "+folder:"🏠 전체 폴더"; loc.title=it.originalKey||"";
+      meta.append(badge,loc);
       const acts=document.createElement("div"); acts.className="pactions";
       const restore=document.createElement("button"); restore.className="secondary"; restore.textContent="복원";
       restore.onclick=()=>restoreOne(it);
