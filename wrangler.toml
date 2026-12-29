@@ -6,3 +6,7 @@ account_id = "07d71dfc3a90d2218992a34bf0cebd0f"
 [[r2_buckets]]
 binding = "PHOTOS"
 bucket_name = "ikjoo234-photos"
+
+# 매일 03:00 UTC (한국시간 12:00)에 휴지통 20일 경과 사진 자동 영구 삭제
+[triggers]
+crons = ["0 3 * * *"]
